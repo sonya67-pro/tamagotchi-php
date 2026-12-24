@@ -1,7 +1,11 @@
 <?php
 session_start();
 
-$dataDir   = __DIR__ . '/../data';
+$dataDir = getenv('DATA_DIR') ?: (is_dir(__DIR__ . '/../data') ? __DIR__ . '/../data' : __DIR__ . '/data');
+if (!is_dir($dataDir)) {
+    @mkdir($dataDir, 0777, true);
+}
+
 $usersFile = $dataDir . '/users.json';
 $petsFile  = $dataDir . '/pets.json';
 
@@ -197,34 +201,10 @@ function tickPet(array &$p): void {
     }
 }
 
-// ---------- Найти активного питомца ----------
-function &getActivePet(array &$pets, ?string $user, ?string &$activeId = null) {
-    static $nullPet = null;
-    if (!$user || empty($pets[$user])) return $nullPet;
-
-    $list = &$pets[$user];
-    $findId = $activeId;
-
-    if (!$findId) {
-        foreach ($list as $p) {
-            if (!empty($p['alive'])) { $findId = $p['id']; break; }
-        }
-        if (!$findId) $findId = $list[0]['id'] ?? null;
-        $activeId = $findId;
-    }
-
-    foreach ($list as &$p) {
-        if (($p['id'] ?? '') === $findId) {
-            return $p;
-        }
-    }
-    return $nullPet;
-}
-
 $user = $_SESSION['user'] ?? null;
 $activeId = $_SESSION['active_pet'] ?? null;
 
-// Обновляем всех питомцев пользователя по тику (чтобы не застаивались)
+// Обновляем всех питомцев пользователя по тику
 if ($user && !empty($pets[$user])) {
     foreach ($pets[$user] as &$p) {
         tickPet($p);
@@ -281,7 +261,6 @@ if ($user && $pet && $_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'pet_a
                 break;
         }
     }
-    // Сохраняем изменения обратно в массив
     foreach ($pets[$user] as &$p) {
         if (($p['id'] ?? '') === $activeId) { $p = $pet; break; }
     }
