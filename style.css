@@ -1,0 +1,408 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #fce4ec 0%, #e3f2fd 50%, #e8f5e9 100%);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    color: #333;
+}
+
+.app {
+    background: #ffffff;
+    border-radius: 30px;
+    box-shadow: 0 22px 55px rgba(120, 90, 140, .25);
+    padding: 2rem 2.4rem;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+h1 { font-size: 1.7rem; color: #ad1457; margin-bottom: .8rem; }
+h2 { font-size: 1.15rem; color: #ad1457; margin-bottom: .4rem; }
+
+.hero-paw { font-size: 3.2rem; margin-bottom: .2rem; }
+.logo { font-size: 2.3rem; color: #ad1457; margin-bottom: .4rem; }
+.subtitle { color: #7a6a7a; margin-bottom: 1.5rem; font-size: .95rem; }
+.muted { color: #9a8a9a; font-size: .85rem; margin: .3rem 0; }
+.muted a { color: #ad1457; text-decoration: none; font-weight: 600; }
+.muted a:hover { text-decoration: underline; }
+
+.btn {
+    display: inline-block;
+    padding: .75rem 1.3rem;
+    border: none;
+    border-radius: 14px;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+    text-decoration: none;
+    font-family: inherit;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-small { padding: .5rem .9rem; font-size: .85rem; border-radius: 10px; }
+.btn-primary   { background: linear-gradient(135deg, #ec407a, #d81b60); color: #fff; }
+.btn-secondary { background: #f3e5f5; color: #7b1fa2; }
+.btn-danger    { background: #ffebee; color: #c62828; }
+.btn-minigame  { background: linear-gradient(135deg, #ab47bc, #8e24aa); color: #fff; }
+.btn-shop      { background: linear-gradient(135deg, #ffa726, #fb8c00); color: #fff; }
+
+.auth-links { display: flex; flex-direction: column; gap: .75rem; }
+
+.form { display: flex; flex-direction: column; gap: .95rem; text-align: left; margin-bottom: 1rem; }
+.form label { display: flex; flex-direction: column; gap: .35rem; font-size: .9rem; color: #5a4a6a; font-weight: 600; }
+.form input, .name-field input {
+    padding: .75rem 1rem;
+    border: 2px solid #f3d9e6;
+    border-radius: 12px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color .2s;
+    font-family: inherit;
+}
+.form input:focus, .name-field input:focus { border-color: #ec407a; }
+
+.flash {
+    background: #fce4ec; color: #ad1457;
+    padding: .7rem 1rem; border-radius: 12px;
+    margin-bottom: 1rem; font-size: .9rem; font-weight: 500;
+}
+.flash.good { background: #e8f5e9; color: #2e7d32; }
+
+/* Выбор питомца */
+.choose-form { display: flex; flex-direction: column; gap: 1rem; }
+.species-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
+
+.species-card {
+    position: relative; cursor: pointer; background: #fdf2f8;
+    border: 3px solid transparent; border-radius: 18px;
+    padding: .8rem .4rem; display: flex; flex-direction: column;
+    align-items: center; gap: .4rem; transition: .2s;
+    font-size: .82rem; color: #7a4a6a; font-weight: 600;
+}
+.species-card input { position: absolute; opacity: 0; }
+.species-card:hover { background: #fce4ec; }
+.species-card:has(input:checked) { border-color: #ec407a; background: #fce4ec; }
+
+.pet-preview { height: 74px; display: flex; align-items: center; }
+.mini-pet { position: relative; width: 64px; height: 64px; }
+.mini-pet .head {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 52px; height: 44px; background: #fff; border: 2px solid #bbb; border-radius: 50%;
+}
+.mini-pet .ear {
+    position: absolute; top: 2px; width: 0; height: 0;
+    border-left: 9px solid transparent; border-right: 9px solid transparent;
+    border-bottom: 20px solid #fff;
+}
+.mini-pet .ear-left { left: 6px; transform: rotate(-15deg); }
+.mini-pet .ear-right { right: 6px; transform: rotate(15deg); }
+.mini-pet .eye { position: absolute; top: 26px; width: 7px; height: 7px; background: #333; border-radius: 50%; }
+.mini-pet .eye-left { left: 13px; } .mini-pet .eye-right { right: 13px; }
+.mini-pet .nose { position: absolute; top: 34px; left: 50%; transform: translateX(-50%); width: 6px; height: 5px; background: #f48fb1; border-radius: 50%; }
+.mini-pet .mouth { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); width: 10px; height: 5px; border: 2px solid #d98cb7; border-top: none; border-radius: 0 0 10px 10px; }
+.mini-pet .whisker { display: none; }
+
+/* Панда в превью */
+.species-panda .head { background: #fff; border-color: #333; }
+.species-panda .ear { border-bottom-color: #333; }
+.species-panda .eye { background: #333; width: 12px; height: 12px; box-shadow: 0 0 0 3px #333; }
+.species-panda .mouth { border-color: #333; }
+
+/* Лиса в превью */
+.species-fox .head { background: #ff8c42; border-color: #c85a17; border-radius: 50% 50% 40% 40%; }
+.species-fox .ear { border-bottom-color: #ff8c42; width: 0; height: 0; }
+.species-fox .eye { background: #2a1a0a; }
+.species-fox .nose { background: #5a2a0a; }
+.species-fox .mouth { border-color: #8b3a0e; }
+
+.name-field { display: flex; flex-direction: column; gap: .35rem; font-size: .9rem; color: #5a4a6a; text-align: left; font-weight: 600; }
+
+/* Topbar */
+.topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .85rem; color: #7a6a7a; margin-bottom: .8rem;
+    padding-bottom: .6rem; border-bottom: 1px solid #f3e5f5;
+}
+.topbar-link { color: #ad1457; text-decoration: none; font-weight: 600; }
+.topbar-link:hover { text-decoration: underline; }
+
+/* Вкладки питомцев */
+.pet-tabs {
+    display: flex; flex-wrap: wrap; gap: .35rem; justify-content: center;
+    margin-bottom: .8rem;
+}
+.pet-tab {
+    padding: .35rem .75rem; border-radius: 20px; font-size: .8rem;
+    background: #f3e5f5; color: #7b1fa2; text-decoration: none; font-weight: 600;
+    transition: .2s; border: 2px solid transparent;
+}
+.pet-tab:hover { background: #e1bee7; }
+.pet-tab.active { background: #ec407a; color: #fff; }
+
+.name { font-size: 1.9rem; color: #ad1457; margin-bottom: .2rem; }
+.level-badge {
+    display: inline-block; background: #f3e5f5; color: #7b1fa2;
+    padding: .25rem .8rem; border-radius: 20px; font-size: .8rem;
+    font-weight: 600; margin-bottom: .8rem;
+}
+
+/* Комната */
+.room {
+    position: relative; height: 255px;
+    background: linear-gradient(180deg, #fce4ec 0%, #f8bbd0 100%);
+    border-radius: 20px; overflow: hidden; margin-bottom: .7rem;
+    border: 3px solid #f3d9e6;
+}
+.window {
+    position: absolute; top: 18px; right: 22px;
+    width: 76px; height: 76px;
+    background: linear-gradient(180deg, #bbdefb, #e3f2fd);
+    border: 4px solid #fff; border-radius: 10px; overflow: hidden;
+}
+.cloud { position: absolute; background: #fff; border-radius: 20px; opacity: .85; animation: floatCloud 8s linear infinite; }
+.cloud-1 { width: 26px; height: 12px; top: 18px; left: -26px; }
+.cloud-2 { width: 20px; height: 10px; top: 44px; left: -20px; animation-duration: 11s; }
+@keyframes floatCloud { from { left: -30px; } to { left: 80px; } }
+
+.floor {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 58px;
+    background: repeating-linear-gradient(90deg, #f48fb1 0 22px, #f06292 22px 44px);
+    opacity: .45;
+}
+.stage {
+    position: absolute; bottom: 42px; left: 0; right: 0;
+    display: flex; justify-content: center; align-items: flex-end; z-index: 2;
+}
+
+/* Питомец по умолчанию (белый котик) */
+.pet { position: relative; width: 170px; height: 195px; transition: transform .3s; filter: drop-shadow(0 10px 10px rgba(140, 100, 120, .25)); }
+
+/* Острые ушки для кота */
+.ear {
+    position: absolute; top: 0; width: 0; height: 0;
+    border-left: 22px solid transparent;
+    border-right: 22px solid transparent;
+    border-bottom: 48px solid #ffffff;
+    filter: drop-shadow(0 2px 0 #cfcfcf);
+}
+.ear-left  { left: 10px; transform: rotate(-18deg); }
+.ear-right { right: 10px; transform: rotate(18deg); }
+
+.head {
+    position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
+    width: 140px; height: 118px;
+    background: #ffffff;
+    border: 3px solid #d6d6d6;
+    border-radius: 50% 50% 48% 48%;
+    z-index: 2; animation: bob 2.5s ease-in-out infinite;
+}
+@keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0) scaleY(1); }
+    50%      { transform: translateX(-50%) translateY(-4px) scaleY(1.02); }
+}
+
+.eye {
+    position: absolute; top: 34px; width: 24px; height: 28px;
+    background: #333; border-radius: 50%; overflow: hidden; animation: blink 4s infinite;
+}
+.eye-left  { left: 30px; }
+.eye-right { right: 30px; }
+.pupil { position: absolute; top: 4px; left: 4px; width: 9px; height: 9px; background: #fff; border-radius: 50%; }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+
+.cheek { position: absolute; top: 68px; width: 20px; height: 12px; background: rgba(255,160,190,.6); border-radius: 50%; }
+.cheek-left  { left: 16px; }
+.cheek-right { right: 16px; }
+
+.nose {
+    position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+    width: 12px; height: 9px; background: #f48fb1; border-radius: 50%;
+}
+.mouth {
+    position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+    width: 22px; height: 12px; border: 3px solid #d98cb7;
+    border-top: none; border-radius: 0 0 22px 22px;
+}
+
+/* Усы (только у кота и лисы) */
+.whisker {
+    position: absolute; height: 2px; background: #888; width: 26px; border-radius: 2px;
+}
+.w1 { top: 62px; left: -18px; transform: rotate(8deg); }
+.w2 { top: 72px; left: -18px; transform: rotate(-6deg); }
+.w3 { top: 62px; right: -18px; transform: rotate(-8deg); }
+.w4 { top: 72px; right: -18px; transform: rotate(6deg); }
+.pet.species-panda .whisker { display: none; }
+
+.body {
+    position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 112px; height: 90px; background: #ffffff;
+    border: 3px solid #d6d6d6; border-radius: 45% 45% 40% 40%; z-index: 1;
+}
+.belly {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    width: 56px; height: 54px; background: #fafafa; border-radius: 50%;
+}
+.paw {
+    position: absolute; bottom: -4px; width: 30px; height: 18px;
+    background: #ffffff; border: 3px solid #d6d6d6; border-radius: 16px; z-index: 3;
+}
+.paw-left  { left: 28px; }
+.paw-right { right: 28px; }
+
+.tail {
+    position: absolute; right: -18px; bottom: 25px;
+    width: 58px; height: 18px; background: #ffffff;
+    border: 3px solid #d6d6d6; border-radius: 20px;
+    transform-origin: left center; animation: wag 1.2s ease-in-out infinite; z-index: 0;
+}
+@keyframes wag { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-14deg); } }
+
+/* === ПАНДА: чёрные круги вокруг глаз === */
+.pet.species-panda .head, .pet.species-panda .body,
+.pet.species-panda .paw { background: #fff; border-color: #333; }
+.pet.species-panda .belly { background: #f5f5f5; }
+.pet.species-panda .ear { border-bottom-color: #333; }
+.pet.species-panda .tail { background: #333; border-color: #222; }
+.pet.species-panda .eye {
+    background: #333; width: 24px; height: 28px;
+    box-shadow: 0 0 0 10px #333, 0 0 0 12px #fff;
+}
+.pet.species-panda .pupil { background: #fff; width: 8px; height: 8px; }
+.pet.species-panda .nose { background: #333; }
+.pet.species-panda .mouth { border-color: #333; }
+
+/* === ЛИСА: рыжая, длинная морда, усы === */
+.pet.species-fox .head {
+    background: #ff8c42; border-color: #c85a17;
+    width: 132px; height: 128px;
+    border-radius: 48% 48% 42% 42%;
+}
+.pet.species-fox .body, .pet.species-fox .paw { background: #ff8c42; border-color: #c85a17; }
+.pet.species-fox .belly { background: #fff3e0; }
+.pet.species-fox .ear { border-bottom-color: #ff8c42; filter: drop-shadow(0 2px 0 #c85a17); }
+.pet.species-fox .tail {
+    background: #ff8c42; border-color: #c85a17;
+    width: 70px; height: 22px; border-radius: 22px 30px 30px 22px;
+}
+.pet.species-fox .tail::after {
+    content: ""; position: absolute; right: -6px; top: -1px;
+    width: 22px; height: 22px; background: #fff3e0; border-radius: 50%;
+}
+.pet.species-fox .eye { background: #2a1a0a; }
+.pet.species-fox .nose { background: #5a2a0a; top: 82px; width: 14px; height: 10px; }
+.pet.species-fox .mouth { border-color: #8b3a0e; bottom: 14px; }
+.pet.species-fox .cheek {
+    background: #fff3e0; width: 34px; height: 34px; top: 58px; opacity: .9;
+}
+.pet.species-fox .cheek-left  { left: 6px; }
+.pet.species-fox .cheek-right { right: 6px; }
+.pet.species-fox .whisker { background: #5a2a0a; width: 30px; }
+.pet.species-fox .w1 { top: 74px; left: -22px; }
+.pet.species-fox .w2 { top: 84px; left: -22px; }
+.pet.species-fox .w3 { top: 74px; right: -22px; }
+.pet.species-fox .w4 { top: 84px; right: -22px; }
+
+/* Настроения */
+.pet.face-happy .mouth { width: 30px; height: 15px; border-radius: 0 0 30px 30px; }
+.pet.face-happy .cheek { background: rgba(255,120,170,.85); }
+.pet.face-neutral .mouth { width: 20px; height: 5px; border-radius: 0 0 12px 12px; }
+.pet.face-sad .mouth { width: 20px; height: 12px; border-top: 3px solid #d98cb7; border-bottom: none; border-radius: 20px 20px 0 0; bottom: 14px; }
+.pet.face-sad .head { animation: none; transform: translateX(-50%) rotate(-4deg); }
+.pet.face-hungry .mouth { width: 18px; height: 18px; border-radius: 50%; background: #d98cb7; border: none; bottom: 16px; }
+.pet.face-hungry .eye { animation: none; height: 20px; }
+.pet.face-hungry .head { animation: hungry-shake .3s infinite; }
+@keyframes hungry-shake {
+    0%, 100% { transform: translateX(-50%) rotate(0); }
+    25%      { transform: translateX(-50%) rotate(-2deg); }
+    75%      { transform: translateX(-50%) rotate(2deg); }
+}
+.pet.face-sleepy .eye { height: 4px; background: #333; border-radius: 4px; animation: none; top: 46px; }
+.pet.face-sleepy .pupil { display: none; }
+.pet.face-sleepy .mouth { width: 14px; height: 7px; border-radius: 50%; border-top: none; border-bottom: 3px solid #d98cb7; bottom: 22px; }
+.pet.face-dirty .head, .pet.face-dirty .body { filter: brightness(.92) sepia(.18); }
+.pet.face-dead { opacity: .55; filter: grayscale(1); }
+.pet.face-dead .head { animation: none; }
+.pet.face-dead .eye { height: 4px; animation: none; background: #555; top: 50px; box-shadow: none; }
+.pet.face-dead .pupil { display: none; }
+.pet.face-dead .mouth { width: 18px; height: 4px; border-radius: 4px; border-top: none; border-bottom: 3px solid #555; bottom: 18px; }
+.pet.face-dead .tail { animation: none; transform: rotate(25deg); }
+
+.phrase { font-size: 1.05rem; color: #7a4a6a; font-style: italic; min-height: 1.5em; margin-bottom: .9rem; }
+
+.stats { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.1rem; }
+.stat { display: grid; grid-template-columns: 128px 1fr 32px; align-items: center; gap: .6rem; font-size: .88rem; text-align: left; }
+.stat-label { color: #5a4a6a; font-weight: 500; }
+.stat-value { color: #7a4a6a; font-weight: 700; text-align: right; }
+.stat-bar { height: 12px; background: #f3e5f5; border-radius: 6px; overflow: hidden; }
+.stat-fill { height: 100%; border-radius: 6px; transition: width .4s ease, background .4s ease; }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-bottom: .7rem; }
+.btn-feed  { background: linear-gradient(135deg, #ff8a65, #ff7043); color: #fff; }
+.btn-play  { background: linear-gradient(135deg, #ba68c8, #ab47bc); color: #fff; }
+.btn-sleep { background: linear-gradient(135deg, #64b5f6, #42a5f5); color: #fff; }
+.btn-wash  { background: linear-gradient(135deg, #4db6ac, #26a69a); color: #fff; }
+
+.treats-box { background: #fff8e1; border-radius: 14px; padding: .6rem .8rem; margin-bottom: .8rem; }
+.treats-form { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+.btn-treat { background: #ffe082; color: #6d4c41; padding: .45rem .8rem; font-size: .82rem; border-radius: 10px; }
+
+.game-links { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-bottom: .8rem; }
+.game-links .btn { width: 100%; }
+
+.pets-manage {
+    display: flex; justify-content: center; gap: .6rem;
+    margin-top: .9rem; padding-top: .9rem; border-top: 1px solid #f3e5f5;
+}
+
+.bottom-links { display: flex; justify-content: center; gap: 1.2rem; margin-top: .8rem; }
+.reset-link { color: #b0a0b0; font-size: .82rem; text-decoration: none; border-bottom: 1px dashed #d0c0d0; }
+.reset-link:hover { color: #ad1457; }
+
+.shop-list { display: flex; flex-direction: column; gap: .7rem; text-align: left; }
+.shop-item { display: flex; justify-content: space-between; align-items: center; gap: .8rem; background: #fff8e1; border-radius: 16px; padding: .8rem 1rem; }
+.shop-info { display: flex; flex-direction: column; gap: .15rem; }
+.shop-info strong { color: #6d4c41; font-size: 1rem; }
+.shop-info .muted { margin: 0; }
+
+.minigame-box { background: #fdf2f8; border-radius: 18px; padding: 1rem 1.2rem; margin-bottom: .9rem; text-align: left; }
+.minigame-box .muted { margin: .3rem 0 .8rem; }
+
+.rps-form { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.choice-btn {
+    padding: .8rem .4rem; border: 2px solid #f3d9e6; background: #fff;
+    border-radius: 12px; cursor: pointer; font-size: .85rem; font-weight: 600;
+    color: #7a4a6a; transition: .2s; font-family: inherit;
+}
+.choice-btn:hover { border-color: #ec407a; background: #fce4ec; transform: translateY(-2px); }
+
+.rps-result { padding: .75rem 1rem; border-radius: 12px; margin-bottom: .9rem; font-size: .95rem; font-weight: 600; }
+.rps-result.win  { background: #e8f5e9; color: #2e7d32; }
+.rps-result.lose { background: #ffebee; color: #c62828; }
+.rps-result.draw { background: #fff8e1; color: #ef6c00; }
+
+.ball-area { position: relative; height: 195px; background: linear-gradient(135deg, #e3f2fd, #f3e5f5); border-radius: 14px; overflow: hidden; margin-bottom: .5rem; }
+.ball { position: absolute; width: 52px; height: 52px; border: none; background: transparent; font-size: 40px; cursor: pointer; transition: left .25s ease, top .25s ease, transform .1s; user-select: none; padding: 0; }
+.ball:hover { transform: scale(1.15); }
+.ball:active { transform: scale(.9); }
+
+.shell-area { display: flex; justify-content: center; gap: 1rem; padding: .8rem 0; }
+.shell { width: 64px; height: 64px; font-size: 2.2rem; border: none; background: #ffe0b2; border-radius: 50%; cursor: pointer; transition: transform .3s; box-shadow: 0 4px 10px rgba(0,0,0,.1); }
+.shell:hover { transform: scale(1.08); }
+
+@media (max-width: 440px) {
+    .app { padding: 1.5rem 1.2rem; }
+    .stat { grid-template-columns: 102px 1fr 28px; font-size: .82rem; }
+    .species-grid { grid-template-columns: 1fr; }
+    .game-links { grid-template-columns: 1fr; }
+}
